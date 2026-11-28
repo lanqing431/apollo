@@ -16,13 +16,11 @@
 # This workflow will build a Java project with Maven
 # For more information see: https://help.github.com/actions/language-and-framework-guides/building-and-testing-java-with-maven
 
-name: build
+name: Validate apollo-5726 build
 
 on:
   push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
+    branches: ['validate/apollo-5726']
 
 jobs:
   build:
@@ -32,6 +30,8 @@ jobs:
         jdk: [17, 21]
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: 'f8edfd27e3e5a3d57aac26e7f1f1cdcd00cfdf8e'
     - name: Check startup argument handling
       if: matrix.jdk == '17'
       run: bash scripts/tests/startup-arguments.sh

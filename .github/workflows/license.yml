@@ -16,18 +16,18 @@
 # This workflow will build a Java project with Maven
 # For more information see: https://help.github.com/actions/language-and-framework-guides/building-and-testing-java-with-maven
 
-name: license
+name: Validate apollo-5726 license
 
 on:
   push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
+    branches: ['validate/apollo-5726']
 
 jobs:
   license:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: 'f8edfd27e3e5a3d57aac26e7f1f1cdcd00cfdf8e'
     - name: Check License
       uses: apache/skywalking-eyes/header@501a28d2fb4a9b962661987e50cf0219631b32ff
